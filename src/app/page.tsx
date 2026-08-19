@@ -5,7 +5,10 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import logo from "./logo.jpeg";
 
-const navigation = [
+const navigation: {
+  label: string;
+  links: [string, string][];
+}[] = [
   {
     label: "Competencies",
     links: [
@@ -38,7 +41,7 @@ const navigation = [
   },
 ];
 
-const tools = [
+const tools: [string, string, string, string[]][] = [
   [
     "ATLAS",
     "Business Architecture & Requirements",
@@ -109,11 +112,9 @@ export default function Home() {
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#f7fbff] text-[#0a2540]">
-
       {/* HEADER */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
-
           <a href="/" className="flex items-center gap-3">
             <Image
               src={logo}
@@ -175,7 +176,6 @@ export default function Home() {
 
       {/* HERO */}
       <section className="relative isolate overflow-hidden bg-[#003b7a] pt-20">
-
         <motion.div
           animate={{
             x: [0, 70, 0],
@@ -213,7 +213,6 @@ export default function Home() {
         />
 
         <div className="relative mx-auto grid min-h-[720px] max-w-7xl items-center gap-14 px-5 py-24 lg:grid-cols-[1.1fr_.9fr] lg:px-8">
-
           <div>
             <motion.p
               initial={{ opacity: 0, y: 15 }}
@@ -314,7 +313,6 @@ export default function Home() {
       {/* TOOLS */}
       <section id="tools" className="bg-white px-5 py-28 lg:px-8">
         <div className="mx-auto max-w-7xl">
-
           <p className="text-xs font-black uppercase tracking-[0.2em] text-[#005eb8]">
             Our Seven ERP Tools
           </p>
@@ -329,7 +327,6 @@ export default function Home() {
           </p>
 
           <div className="mt-12 grid gap-8 lg:grid-cols-[.7fr_1.3fr]">
-
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-1">
               {tools.map((item, index) => (
                 <button
@@ -387,7 +384,6 @@ export default function Home() {
       {/* COMPETENCIES */}
       <section id="expertise" className="bg-[#eaf6ff] px-5 py-28 lg:px-8">
         <div className="mx-auto max-w-7xl">
-
           <p className="text-xs font-black uppercase tracking-[0.2em] text-[#005eb8]">
             Our Competencies
           </p>
@@ -415,9 +411,7 @@ export default function Home() {
                   {title}
                 </h3>
 
-                <p className="mt-4 leading-7 text-slate-600">
-                  {text}
-                </p>
+                <p className="mt-4 leading-7 text-slate-600">{text}</p>
 
                 <a
                   href={href}
@@ -434,7 +428,6 @@ export default function Home() {
       {/* RESOURCES */}
       <section id="resources" className="bg-white px-5 py-24 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
-
           <article className="rounded-3xl border border-blue-100 bg-[#f7fbff] p-9">
             <p className="text-xs font-black tracking-[0.18em] text-[#005eb8]">
               BLOGS
@@ -474,7 +467,6 @@ export default function Home() {
       {/* CONTACT */}
       <section id="contact" className="px-5 py-24 lg:px-8">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-[#003b7a] px-8 py-20 text-center text-white shadow-2xl shadow-blue-200">
-
           <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full border-[35px] border-cyan-200/15" />
 
           <p className="relative text-xs font-black uppercase tracking-[0.2em] text-cyan-200">
@@ -503,7 +495,6 @@ export default function Home() {
       <footer className="border-t border-blue-100 bg-white px-5 py-8 text-center text-sm text-slate-500">
         © 2026 Process Point Technologies. All rights reserved.
       </footer>
-
     </main>
   );
 }
